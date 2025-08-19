@@ -14,39 +14,46 @@ const RealTimeAIAnalysis: React.FC<RealTimeAIAnalysisProps> = ({
   const [progress, setProgress] = useState(0);
   const [currentStep, setCurrentStep] = useState('');
   const [analysisSteps] = useState([
-    'Inicializando análise de IA...',
-    'Carregando modelo de diagnóstico...',
-    'Processando imagem médica...',
-    'Analisando estruturas anatômicas...',
-    'Identificando padrões radiológicos...',
-    'Gerando relatório preliminar...',
-    'Finalizando análise...'
+    '🚀 Inicializando análise de IA...',
+    '📊 Carregando modelo de diagnóstico avançado...',
+    '🔍 Processando imagem médica em alta resolução...',
+    '🫀 Analisando estruturas anatômicas detalhadamente...',
+    '🔬 Identificando padrões radiológicos complexos...',
+    '📋 Gerando relatório preliminar estruturado...',
+    '✅ Finalizando análise e preparando resultados...'
   ]);
 
   const simulateAnalysis = () => {
     let currentProgress = 0;
     let stepIndex = 0;
 
+    // Progresso mais lento e controlado para apresentações
     const interval = setInterval(() => {
-      currentProgress += Math.random() * 15 + 5; // Progresso variável
+      // Progresso mais suave e previsível
+      const stepProgress = 100 / analysisSteps.length;
+      const targetProgress = (stepIndex + 1) * stepProgress;
       
-      if (currentProgress >= 100) {
-        currentProgress = 100;
-        clearInterval(interval);
-        
-        // Simular resultados baseados no tipo de exame
-        const results = generateResultsByExamType(examType);
-        onAnalysisComplete(results);
-      }
-
-      setProgress(currentProgress);
-      
-      // Atualizar passo atual
-      if (currentProgress > (stepIndex + 1) * (100 / analysisSteps.length)) {
+      if (currentProgress < targetProgress) {
+        // Progresso gradual dentro de cada etapa
+        currentProgress += 0.8; // Progresso mais lento
+      } else {
+        // Avançar para próxima etapa
         stepIndex = Math.min(stepIndex + 1, analysisSteps.length - 1);
         setCurrentStep(analysisSteps[stepIndex]);
+        
+        if (stepIndex >= analysisSteps.length - 1) {
+          // Última etapa - finalizar
+          currentProgress = 100;
+          clearInterval(interval);
+          
+          // Simular resultados baseados no tipo de exame
+          const results = generateResultsByExamType(examType);
+          onAnalysisComplete(results);
+        }
       }
-    }, 200);
+
+      setProgress(Math.min(currentProgress, 100));
+    }, 150); // Intervalo mais lento para melhor visualização
 
     return interval;
   };
@@ -178,23 +185,60 @@ const RealTimeAIAnalysis: React.FC<RealTimeAIAnalysisProps> = ({
           </p>
         </div>
 
-        {/* Barra de Progresso */}
-        <div className="space-y-3">
-          <div className="flex justify-between text-sm text-gray-600">
-            <span>Progresso da Análise</span>
-            <span>{Math.round(progress)}%</span>
+        {/* Barra de Progresso Melhorada */}
+        <div className="space-y-4">
+          <div className="flex justify-between items-center">
+            <div className="flex items-center space-x-2">
+              <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+              </svg>
+              <span className="text-lg font-semibold text-gray-900">Progresso da Análise</span>
+            </div>
+            <div className="flex items-center space-x-2">
+              <div className="w-3 h-3 bg-blue-500 rounded-full animate-pulse"></div>
+              <span className="text-2xl font-bold text-blue-600">{Math.round(progress)}%</span>
+            </div>
           </div>
           
-          <div className="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
-            <div 
-              className="h-3 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full transition-all duration-500 ease-out"
-              style={{ width: `${progress}%` }}
-            ></div>
+          {/* Barra de Progresso Principal */}
+          <div className="relative">
+            <div className="w-full bg-gray-200 rounded-full h-4 overflow-hidden shadow-inner">
+              <div 
+                className="h-4 bg-gradient-to-r from-blue-500 via-purple-500 to-green-500 rounded-full transition-all duration-700 ease-out relative overflow-hidden"
+                style={{ width: `${progress}%` }}
+              >
+                {/* Efeito de brilho */}
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-30 animate-pulse"></div>
+              </div>
+            </div>
+            
+            {/* Marcadores de etapas */}
+            <div className="flex justify-between mt-2">
+              {analysisSteps.map((_, index) => {
+                const stepProgress = (index + 1) * (100 / analysisSteps.length);
+                const isCompleted = progress >= stepProgress;
+                return (
+                  <div key={index} className="flex flex-col items-center">
+                    <div className={`w-2 h-2 rounded-full ${
+                      isCompleted ? 'bg-green-500' : 'bg-gray-300'
+                    }`}></div>
+                    <span className="text-xs text-gray-500 mt-1">{index + 1}</span>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
 
-        {/* Passos da Análise */}
-        <div className="space-y-2">
+        {/* Passos da Análise Melhorados */}
+        <div className="space-y-3">
+          <h3 className="text-lg font-semibold text-gray-900 flex items-center">
+            <svg className="w-5 h-5 mr-2 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+            Etapas da Análise
+          </h3>
+          
           {analysisSteps.map((step, index) => {
             const stepProgress = (index + 1) * (100 / analysisSteps.length);
             const isCompleted = progress >= stepProgress;
@@ -203,37 +247,48 @@ const RealTimeAIAnalysis: React.FC<RealTimeAIAnalysisProps> = ({
             return (
               <div 
                 key={index} 
-                className={`flex items-center space-x-3 p-3 rounded-lg transition-all duration-300 ${
+                className={`flex items-center space-x-4 p-4 rounded-xl transition-all duration-500 ease-out transform ${
                   isCompleted 
-                    ? 'bg-green-50 border border-green-200' 
+                    ? 'bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 shadow-sm' 
                     : isCurrent 
-                    ? 'bg-blue-50 border border-blue-200' 
+                    ? 'bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 shadow-md scale-105' 
                     : 'bg-gray-50 border border-gray-200'
                 }`}
               >
-                <div className={`flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-sm font-medium ${
+                <div className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold transition-all duration-300 ${
                   isCompleted 
-                    ? 'bg-green-500 text-white' 
+                    ? 'bg-gradient-to-r from-green-500 to-emerald-600 text-white shadow-lg' 
                     : isCurrent 
-                    ? 'bg-blue-500 text-white' 
+                    ? 'bg-gradient-to-r from-blue-500 to-indigo-600 text-white shadow-lg animate-pulse' 
                     : 'bg-gray-300 text-gray-600'
                 }`}>
                   {isCompleted ? '✓' : index + 1}
                 </div>
                 
-                <span className={`text-sm ${
-                  isCompleted 
-                    ? 'text-green-800 font-medium' 
-                    : isCurrent 
-                    ? 'text-blue-800 font-medium' 
-                    : 'text-gray-600'
-                }`}>
-                  {step}
-                </span>
+                <div className="flex-1">
+                  <span className={`text-base font-medium transition-all duration-300 ${
+                    isCompleted 
+                      ? 'text-green-800' 
+                      : isCurrent 
+                      ? 'text-blue-800' 
+                      : 'text-gray-600'
+                  }`}>
+                    {step}
+                  </span>
+                  
+                  {isCurrent && (
+                    <div className="mt-1 flex items-center space-x-2">
+                      <div className="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></div>
+                      <span className="text-xs text-blue-600 font-medium">Processando...</span>
+                    </div>
+                  )}
+                </div>
                 
-                {isCurrent && (
-                  <div className="ml-auto">
-                    <div className="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></div>
+                {isCompleted && (
+                  <div className="flex-shrink-0">
+                    <svg className="w-6 h-6 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
                   </div>
                 )}
               </div>
