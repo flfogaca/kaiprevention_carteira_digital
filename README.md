@@ -1,46 +1,106 @@
-# Getting Started with Create React App
+# Kai Prevention - Protótipo de Compartilhamento de Exames Externos
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Este é um protótipo mockado do módulo **Compartilhamento de Exames Externos** para o app KaiPrevention, desenvolvido em React + TypeScript com Tailwind CSS.
 
-## Available Scripts
+## 🎯 Objetivo
 
-In the project directory, you can run:
+Demonstrar a funcionalidade de permitir que pacientes compartilhem exames externos e médicos os revisem, com análise de IA integrada.
 
-### `npm start`
+## 🚀 Funcionalidades Implementadas
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+### Para Pacientes:
+- ✅ Carteira de Exames com visualização de status
+- ✅ Filtros por tipo de exame
+- ✅ Busca por nome ou tipo
+- ✅ Estatísticas visuais
+- ✅ Cards informativos com detalhes
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+### Componentes Criados:
+- ✅ KaiButton (replicando design da landing page)
+- ✅ ExamStatusChip (status coloridos)
+- ✅ ExamCard (card de exame completo)
+- ✅ UploadDropzone (upload com drag & drop)
+- ✅ AIInsightChip (insights da IA)
 
-### `npm test`
+## 🎨 Design System
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- **Paleta de Cores**: Replicada da landing page KaiPrevention
+- **Componentes**: Seguindo padrões visuais existentes
+- **Responsivo**: Mobile-first com Tailwind CSS
+- **Tipografia**: Fonte Poppins
 
-### `npm run build`
+## 🛠️ Tecnologias
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- React 18 + TypeScript
+- Tailwind CSS (configuração customizada)
+- Componentes funcionais com hooks
+- Dados mockados para demonstração
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 📁 Estrutura do Projeto
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```
+src/
+├── components/
+│   ├── ui/           # Componentes base (KaiButton)
+│   ├── exam/         # Componentes de exame
+│   └── forms/        # Componentes de formulário
+├── pages/            # Telas principais
+├── types/            # Tipos TypeScript
+├── mocks/            # Dados mockados
+└── index.css         # Estilos Tailwind
+```
 
-### `npm run eject`
+## 🚀 Como Executar
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+1. **Instalar dependências:**
+   ```bash
+   npm install
+   ```
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+2. **Iniciar servidor de desenvolvimento:**
+   ```bash
+   npm start
+   ```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+3. **Acessar no navegador:**
+   ```
+   http://localhost:3000
+   ```
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+## 📱 Telas Implementadas
 
-## Learn More
+### Carteira de Exames (PatientExamWallet)
+- Visão geral de todos os exames
+- Filtros por status
+- Busca inteligente
+- Estatísticas visuais
+- Cards informativos
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## 🔮 Próximos Passos
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- [ ] Wizard de adição de exame externo
+- [ ] Tela de detalhes do exame
+- [ ] Painel médico para revisão
+- [ ] Viewer mockado para imagens/PDFs
+- [ ] Sistema de navegação entre telas
+
+## 🎨 Paleta de Cores
+
+- **Primary**: `#A9DC93` → `#FF8046` (gradiente)
+- **Secondary**: `#ff6b35` → `#f7931e` (gradiente)
+- **Contraste**: `#7e5130`
+- **Cinza Escuro**: `#8b8078`
+- **Laranja Pastel**: `#ede2e1`
+
+## 📝 Dados Mockados
+
+O sistema inclui dados fictícios para demonstração:
+- Pacientes com exames
+- Diferentes status de exame
+- Análises de IA simuladas
+- Arquivos de exemplo
+
+---
+
+**Desenvolvido para KaiPrevention** 🏥
+*Protótipo para validação de funcionalidades*
